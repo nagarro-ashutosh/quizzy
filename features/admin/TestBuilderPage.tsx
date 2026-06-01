@@ -42,6 +42,7 @@ const TestBuilderPage = () => {
     handleSubmit,
     onSubmit,
   } = useTestBuilderPage({ handleViewOptions });
+  console.log("=====err", errors);
 
   const finalRows = useMemo(() => {
     if (!filteredQuestions) return [];
@@ -97,6 +98,9 @@ const TestBuilderPage = () => {
                         placeholder="Enter the title of text"
                         slotProps={{
                           inputLabel: { shrink: true },
+                          htmlInput: {
+                            "aria-label": "Enter the title of text",
+                          },
                         }}
                         error={!!errors.title}
                         helperText={errors.title?.message}
@@ -128,6 +132,9 @@ const TestBuilderPage = () => {
                           helperText={errors.timeLimitMinutes?.message}
                           slotProps={{
                             inputLabel: { shrink: true },
+                            htmlInput: {
+                              "aria-label": "Time limit(min)",
+                            },
                           }}
                         />
                       )}
@@ -152,7 +159,13 @@ const TestBuilderPage = () => {
                           type="number"
                           label="Passing Percentage"
                           fullWidth
-                          slotProps={{ htmlInput: { min: 1, max: 100 } }}
+                          slotProps={{
+                            htmlInput: {
+                              min: 1,
+                              max: 100,
+                              "aria-label": "Passing Percentage",
+                            },
+                          }}
                           error={!!errors.passPercentage}
                           helperText={errors.passPercentage?.message}
                           onChange={(e) =>
@@ -175,7 +188,10 @@ const TestBuilderPage = () => {
                         label="Expiry Date"
                         fullWidth
                         slotProps={{
-                          htmlInput: { min: currentDateTime },
+                          htmlInput: {
+                            min: currentDateTime,
+                            "aria-label": "Expiry Date",
+                          },
                           inputLabel: { shrink: true },
                         }}
                         error={!!errors.expiryDate}

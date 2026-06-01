@@ -4,6 +4,18 @@ import { ThemeProvider } from "@mui/system";
 import theme from "./theme";
 import { AuthProvider } from "@/features/auth/context/AuthProvider";
 
+export const metadata = {
+  metadataBase: new URL("https://localhost:3000"),
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-US": "/en-US",
+    },
+  },
+  openGraph: {
+    images: "/og-image.png",
+  },
+};
 export default function RootLayout({
   children,
 }: Readonly<{

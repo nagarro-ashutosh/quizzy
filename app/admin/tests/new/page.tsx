@@ -8,10 +8,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/admin/tests/new",
   },
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function Tests() {

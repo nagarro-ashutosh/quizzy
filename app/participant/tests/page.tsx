@@ -9,10 +9,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/participant/tests",
   },
-  robots: {
-    index: false,
-    follow: false,
-  },
+  // robots: {
+  //   index: true,
+  //   follow: true,
+  // },
 };
 export default function Page() {
   return (

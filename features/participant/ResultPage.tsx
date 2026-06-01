@@ -29,6 +29,7 @@ import {
 } from "@mui/material";
 import DetailCard from "./components/DetailCard";
 import ResultSkeleton from "./components/ResultSkeleton";
+import moment from "moment";
 const ResultPage = ({ isSharedPage = false }: { isSharedPage: boolean }) => {
   const { submissionId } = useParams();
   const [loading, setLoading] = useState(true);
@@ -70,6 +71,8 @@ const ResultPage = ({ isSharedPage = false }: { isSharedPage: boolean }) => {
       </Alert>
     );
   }
+  const isTestInMinutes = Boolean(submission?.timeTakenSeconds > 60);
+
   return (
     <>
       {isSharedPage && (
@@ -114,8 +117,12 @@ const ResultPage = ({ isSharedPage = false }: { isSharedPage: boolean }) => {
           tone={submission?.passed ? "success" : "error"}
         />
         <DetailCard
-          title="Time taken"
-          value={submission?.timeTakenSeconds.toString()}
+          title={`Time taken (${isTestInMinutes ? "min" : "sec"})`}
+          value={
+            isTestInMinutes
+              ? moment.utc(submission?.timeTakenSeconds * 1000).format("m:ss")
+              : submission?.timeTakenSeconds.toString()
+          }
         />
       </Box>
       <Card component="section">

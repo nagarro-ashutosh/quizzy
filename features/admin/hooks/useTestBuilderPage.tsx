@@ -20,7 +20,10 @@ const useTestBuilderPage: UseTestBuilderPageType = ({ handleViewOptions }) => {
   const {
     control,
     handleSubmit,
+    trigger,
     setValue,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<TestFormValues>({
     defaultValues,
@@ -52,15 +55,27 @@ const useTestBuilderPage: UseTestBuilderPageType = ({ handleViewOptions }) => {
     const updatedQuestions = getCurrentSelectedQuestions.has(questionId)
       ? currentSelectedQuestion.filter((id) => id !== questionId)
       : [questionId, ...currentSelectedQuestion];
-    setValue("questionIds", updatedQuestions, { shouldDirty: true });
+    clearErrors();
+    setValue("questionIds", updatedQuestions, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    });
   };
 
   const onSubmit: SubmitHandler<TestFormValues> = (data) => {
-    const payload = {
-      ...data,
-    };
-    createTest(payload);
-    router.push("/admin");
+    if (currentSelectedQuestion.length === 0) {
+      setError("questionIds", {
+        message: "Select at least 1 question in test",
+      });
+      return;
+    } else {
+      const payload = {
+        ...data,
+      };
+      createTest(payload);
+      router.push("/admin");
+    }
   };
 
   const questionColumns: GridColDef[] = [
@@ -95,6 +110,7 @@ const useTestBuilderPage: UseTestBuilderPageType = ({ handleViewOptions }) => {
         return (
           <Button
             variant="text"
+            type="click"
             sx={{ padding: 0 }}
             onClick={() => handleViewOptions(params.row.originalQuestion)}
           >

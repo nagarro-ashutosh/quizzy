@@ -4,6 +4,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Create Test",
   description: "Create a timed assessment by uploading the CSV.",
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function Question() {
