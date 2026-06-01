@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import { useParams } from "next/navigation";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
@@ -12,11 +12,13 @@ import {
   optionLabel,
 } from "@/shared/storage";
 import {
+  Alert,
   Box,
   Button,
   Card,
   CardContent,
   Chip,
+  Grid,
   Stack,
   Table,
   TableBody,
@@ -26,28 +28,60 @@ import {
   Typography,
 } from "@mui/material";
 import DetailCard from "./components/DetailCard";
-const ResultPage = () => {
+import ResultSkeleton from "./components/ResultSkeleton";
+const ResultPage = ({ isSharedPage = false }: { isSharedPage: boolean }) => {
   const { submissionId } = useParams();
-
+  const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
 
   const submission = useMemo(
     () => getSubmissionById(submissionId),
     [submissionId],
   );
-  const test = getTestById(submissionId);
+  const test = getTestById(submission?.testId);
+
+  const [shareUrl] = useState(
+    () =>
+      `${typeof window !== "undefined" && window?.location.origin}/share/results/${submission?.id}`,
+  );
+
   const participantName = submission
     ? getUserName(submission.participantId)
     : "";
 
-  const shareUrl = `${window.location.origin}/share/results/${submission?.id}`;
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setLoading(false), 450);
+    return () => window.clearTimeout(timeout);
+  }, []);
+
+  if (loading) {
+    return <ResultSkeleton />;
+  }
 
   const copyShareLink = async () => {
     await navigator.clipboard.writeText(shareUrl);
     setCopied(true);
   };
+
+  if (!submission || !test) {
+    return (
+      <Alert severity="error" role="alert">
+        Result not found.
+      </Alert>
+    );
+  }
   return (
     <>
+      {isSharedPage && (
+        <Grid sx={{ mb: 3 }}>
+          <Typography component={"h2"} variant="h1">
+            Shared assessment result
+          </Typography>
+          <Typography variant="body2">
+            Review assignment score summary and per-question breakdown.
+          </Typography>
+        </Grid>
+      )}
       <PageHeader
         title={test?.title}
         action={

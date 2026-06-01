@@ -242,7 +242,7 @@ export const submitTest = ({
   const total = questions.length;
   const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
   const submittedAt = moment();
-  const started = startedAt;
+
   const submission: Submission = {
     id: createId("submission"),
     testId: test.id,
@@ -252,7 +252,7 @@ export const submitTest = ({
     total,
     percentage,
     passed: percentage >= test.passPercentage,
-    startedAt: started.toString(),
+    startedAt,
     submittedAt: submittedAt.toISOString(),
     timeTakenSeconds: Math.max(0, submittedAt.diff(startedAt, "seconds")),
     breakdown: mapping,

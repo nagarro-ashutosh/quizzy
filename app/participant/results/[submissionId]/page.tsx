@@ -4,7 +4,7 @@ import ResultPage from "@/features/participant/ResultPage";
 export default function Page() {
   return (
     <ProtectedLayout role="participant">
-      <ResultPage />
+      <ResultPage isSharedPage={false} />
     </ProtectedLayout>
   );
 }

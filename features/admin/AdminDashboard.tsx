@@ -93,6 +93,14 @@ const AdminDashboard = () => {
               <Chip
                 label={`${metrics.passRatio}% pass`}
                 color={metrics.passRatio >= 60 ? "success" : "warning"}
+                sx={
+                  metrics.passRatio >= 60
+                    ? undefined
+                    : {
+                        bgcolor: "#ed6c02",
+                        color: "#000000",
+                      }
+                }
               />
             </Stack>
             <LinearProgress

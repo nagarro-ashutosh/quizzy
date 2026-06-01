@@ -11,12 +11,13 @@ import { AnswerKey } from "@/shared/types";
 import moment from "moment";
 import { ParamValue } from "next/dist/server/request/params";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export default function useTestTakinghook({ testId }: { testId: ParamValue }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, AnswerKey>>({});
   const { session } = useAuth() as AuthContextValue;
+  const [startedAt] = useState(() => moment().toISOString());
   const submittedRef = useRef(false);
   const router = useRouter();
   const test = useMemo(() => {
@@ -56,7 +57,7 @@ export default function useTestTakinghook({ testId }: { testId: ParamValue }) {
       test,
       participantId: session.userId,
       answers,
-      startedAt: moment().format(),
+      startedAt,
     });
     router.replace(`/participant/results/${submission?.id}`);
     console.log(answers);

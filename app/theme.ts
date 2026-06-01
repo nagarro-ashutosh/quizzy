@@ -19,7 +19,7 @@ const theme = createTheme({
         root: {
           color: "#ccc",
           "&.Mui-checked": {
-            color: "#6b8f3f",
+            color: "#557033",
           },
         },
       },
@@ -27,7 +27,7 @@ const theme = createTheme({
   },
   palette: {
     secondary: {
-      main: "#6b8f3f",
+      main: "#557033",
     },
     background: {
       default: "#f4f6f9",

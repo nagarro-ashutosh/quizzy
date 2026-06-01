@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ResultPage from "../../../../features/participant/ResultPage";
 import AppLayout from "@/features/components/AppLayout";
+import { Typography } from "@mui/material";
 
 export const metadata: Metadata = {
   title: "Shared Assessment Result",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Shared Assessment Result",
-    description: "Open a shared Assessly result summary.",
+    description: "Open a shared Quizzy result summary.",
     type: "article",
   },
 };
@@ -20,9 +21,7 @@ export default function Page() {
   return (
     <AppLayout>
       <section aria-label="Shared result">
-        <h1>Shared assessment result</h1>
-        <p>Review an Assessly score summary and per-question breakdown.</p>
-        <ResultPage />
+        <ResultPage isSharedPage={true} />
       </section>
     </AppLayout>
   );

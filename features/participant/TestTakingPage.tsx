@@ -69,6 +69,12 @@ const TestTakingPage = () => {
     return () => window.clearInterval(interval);
   }, [status, test]);
 
+  useEffect(() => {
+    if (remainingSeconds === 0 && test && status === "Pending") {
+      handleSubmitTest();
+    }
+  }, [handleSubmitTest, remainingSeconds, status, test]);
+
   return (
     <Box
       component={"section"}

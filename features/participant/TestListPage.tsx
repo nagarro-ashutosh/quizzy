@@ -31,7 +31,7 @@ const TestListPage = () => {
 
   return (
     <>
-      <PageHeader title="My tests" />
+      <PageHeader title="My Tests" />
       <Box
         component="section"
         sx={{
@@ -41,6 +41,7 @@ const TestListPage = () => {
             xs: "1fr",
             lg: "repeat(2, minmax(0, 1fr))",
           },
+          mt: 3,
         }}
       >
         {tests.map((test) => {

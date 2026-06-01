@@ -62,7 +62,8 @@ const LoginPage = () => {
                 >
                   <Image
                     src={"/logo.jpg"}
-                    alt="logo "
+                    title="Quzzy Logo"
+                    alt="logo"
                     width={150}
                     height={150}
                     style={{
@@ -131,6 +132,12 @@ const LoginPage = () => {
                             handleChangeAdminForm(event.target)
                           }
                           required
+                          slotProps={{
+                            htmlInput: {
+                              "aria-label": "Admin Email",
+                              title: "Admin Email",
+                            },
+                          }}
                         />
                         <TextField
                           label="Admin password"
@@ -142,7 +149,13 @@ const LoginPage = () => {
                             handleChangeAdminForm(event.target)
                           }
                           required
-                          autoComplete="password"
+                          slotProps={{
+                            htmlInput: {
+                              autoComplete: "current-password",
+                              "aria-label": "Admin Password",
+                              title: "Admin Password",
+                            },
+                          }}
                         />
                         <Typography
                           variant="caption"
@@ -158,6 +171,9 @@ const LoginPage = () => {
                       spacing={2}
                       component="section"
                       aria-label="Participant login"
+                      sx={{
+                        paddingTop: theme.spacing(3),
+                      }}
                     >
                       <TextField
                         label="Participant email"
@@ -179,7 +195,11 @@ const LoginPage = () => {
                         name={"p_password"}
                         required
                       />
-                      <Typography sx={{ color: "text.secondary" }}>
+                      <Typography
+                        variant="caption"
+                        component={"span"}
+                        sx={{ color: "text.secondary" }}
+                      >
                         Demo access code: 123123
                       </Typography>
                     </Stack>
