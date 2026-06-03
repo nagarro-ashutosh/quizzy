@@ -36,7 +36,11 @@ const LoginPage = () => {
     handleParticipantChange,
     error,
     expiredAlert,
+    isReady,
   } = useLoginPage();
+  if (!isReady) {
+    return <></>;
+  }
 
   return (
     <Box

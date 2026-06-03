@@ -206,6 +206,7 @@ const TestBuilderPage = () => {
                     variant="contained"
                     size="large"
                     startIcon={<AddTaskIcon />}
+                    disabled={Object.keys(errors).length > 0}
                   >
                     Create test
                   </Button>

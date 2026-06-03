@@ -33,6 +33,7 @@ export interface UseLoginPageReturnValue {
   handleParticipantChange: HandleChangeHandler;
   error: string;
   expiredAlert: boolean;
+  isReady: boolean;
 }
 
 export type UseLoginPageReturnType = () => UseLoginPageReturnValue;
