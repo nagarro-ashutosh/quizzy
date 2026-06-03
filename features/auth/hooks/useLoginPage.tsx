@@ -17,7 +17,9 @@ const adminCredentials = {
   password: "admin123",
 };
 const useLoginPage: UseLoginPageReturnType = () => {
-  const { login, session, expiredAlert } = useAuth() as AuthContextValue;
+  const { login, session, expiredAlert, isReady } =
+    useAuth() as AuthContextValue;
+
   const router = useRouter();
   const [role, setRole] = useState<Role>("admin");
   const [error, setError] = useState("");
@@ -33,8 +35,6 @@ const useLoginPage: UseLoginPageReturnType = () => {
     });
   // To check if user session is exits or not
   useEffect(() => {
-    console.log("==session", session);
-
     if (session) {
       router.replace(
         session.role === "admin" ? "/admin" : "/participant/tests",
@@ -153,6 +153,7 @@ const useLoginPage: UseLoginPageReturnType = () => {
     handleParticipantChange,
     error,
     expiredAlert,
+    isReady,
   };
 };
 export default useLoginPage;

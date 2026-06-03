@@ -104,6 +104,7 @@ const AdminDashboard = () => {
               />
             </Stack>
             <LinearProgress
+              color={"secondary"}
               variant="determinate"
               value={metrics.passRatio}
               aria-label={`Pass ratio ${metrics.passRatio} percent`}
